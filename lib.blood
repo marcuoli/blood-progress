@@ -1,0 +1,24 @@
+namespace progress
+
+/// Match a live Go task. Only a successful finish may display 100%.
+pub fn percent(done: u64, total: u64, finished: bool = false) -> u64 {
+    if finished { return 100 }
+    if total == 0 { return 0 }
+    if done >= total { return 99 }
+    std.num.min(99u64,(100.0 * (done.to_f64()/total.to_f64())).to_u64())
+}
+
+pub fn bar(done: u64, total: u64, width: u64 = 16, finished: bool = false) -> str {
+    let p = percent(done,total,finished)
+    let cells = std.num.min(width,256u64)
+    let line = "["
+    for i in 0u64..cells { line.push(if i < cells*p/100 { "#" } else { "-" }) }
+    "$line] $p%"
+}
+
+test "unknown, active and completed work" {
+    assert percent(0,0) == 0
+    assert percent(12,10) == 99
+    assert bar(1,2,4) == "[##--] 50%"
+    assert bar(1,1,2,true) == "[##] 100%"
+}
