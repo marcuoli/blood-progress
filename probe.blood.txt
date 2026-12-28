@@ -1,0 +1,8 @@
+namespace progress
+
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let line = bar(1,2,4)
+    let percentage = line.split(" ")[1].clone()
+    std.sys.Stdio.write_out(percentage)?
+    0
+}
