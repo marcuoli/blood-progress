@@ -1,6 +1,6 @@
 # blood-progress
 
-Terminal progress for Blood 0.0.25. The import namespace is `progress`. Licensed under UPL 1.0.
+Terminal progress for Blood 0.0.26. The import namespace is `progress`. Licensed under UPL 1.0.
 
 ## Usage
 
@@ -16,7 +16,7 @@ Pass a bounded width from the viewport. This renderer does no IO and owns no wor
 
 ## Reproduce the contract
 
-Use the official [Blood toolchain](https://github.com/anomalyco/blood/releases/tag/v0.0.25).
+Use the official [Blood toolchain](https://github.com/anomalyco/blood/releases/tag/v0.0.26).
 From an isolated checkout run the following commands.
 
 ```sh
